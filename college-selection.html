@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 اختر كليتك - بطوط التعليمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut
+      } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        "apiKey": "AIzaSyBMKVaiNBPt2K1jliWF3udVItMwBVSCgEk",
+        "authDomain": "batoot-70a2a.firebaseapp.com",
+        "projectId": "batoot-70a2a",
+        "storageBucket": "batoot-70a2a.firebasestorage.app",
+        "messagingSenderId": "766876424170",
+        "appId": "1:766876424170:web:30ddd3f98951063b8c0493",
+        "measurementId": "G-57QYB41V6V"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      window.firebaseAuth = auth;
+      window.authApi = { onAuthStateChanged, signOut };
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* النجوم في الخلفية */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .header {
+            margin-bottom: 50px;
+        }
+        
+        .logo {
+            font-size: 4em;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .user-info {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 30px;
+            display: inline-block;
+            color: white;
+            margin-top: 15px;
+        }
+        
+        .user-info i {
+            margin-left: 10px;
+        }
+        
+        .colleges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .college-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .college-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .college-card:hover::before {
+            left: 100%;
+        }
+        
+        .college-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        
+        .college-icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .college-card:nth-child(1) .college-icon {
+            color: #667eea;
+        }
+        
+        .college-card:nth-child(2) .college-icon {
+            color: #764ba2;
+        }
+        
+        .college-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .college-desc {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+        
+        .college-features {
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .feature-item {
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .feature-item i {
+            color: #667eea;
+            margin-left: 8px;
+            font-size: 1.1em;
+        }
+        
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: 'Cairo', Arial, sans-serif;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+        
+        .loading {
+            color: white;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        
+        .loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .colleges-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .college-card {
+                padding: 40px 25px;
+            }
+            
+            .logout-btn {
+                top: 10px;
+                left: 10px;
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- النجوم -->
+    <div class="stars" id="starsContainer"></div>
+    
+    <!-- زر تسجيل الخروج -->
+    <button class="logout-btn" onclick="logoutUser()" style="display: none;" id="logoutBtn">
+        <i class="fas fa-right-from-bracket"></i>
+        <span>تسجيل الخروج</span>
+    </button>
+    
+    <!-- Loading -->
+    <div class="loading" id="loadingDiv">
+        <i class="fas fa-spinner"></i>
+        <p>جاري التحميل...</p>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container" id="mainContent" style="display: none;">
+        <div class="header">
+            <div class="logo">🚀</div>
+            <h1>اختر كليتك</h1>
+            <p class="subtitle">ابدأ رحلتك التعليمية مع بطوط</p>
+            <div class="user-info" id="userInfo">
+                <i class="fas fa-user"></i>
+                <span id="userName">...</span>
+            </div>
+        </div>
+        
+        <div class="colleges-grid">
+            <div class="college-card" onclick="selectCollege('cs')">
+                <div class="college-icon">💻</div>
+                <div class="college-name">كلية الحاسبات والمعلومات</div>
+                <div class="college-desc">Computer Science & Information</div>
+                <div class="college-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>جميع مواد الحاسبات</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>امتحانات تفاعلية</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>محاضرات وشيتات</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="college-card" onclick="selectCollege('ai')">
+                <div class="college-icon">🤖</div>
+                <div class="college-name">كلية الذكاء الاصطناعي</div>
+                <div class="college-desc">Artificial Intelligence</div>
+                <div class="college-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>مواد الذكاء الاصطناعي</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تعلم آلي وبيانات</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>محتوى متخصص</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء النجوم
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createStars();
+        
+        // التحقق من تسجيل الدخول
+        window.addEventListener('load', function() {
+            const auth = window.firebaseAuth;
+            const authApi = window.authApi;
+            
+            if (!auth || !authApi) {
+                console.error('Firebase Auth not initialized');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            authApi.onAuthStateChanged(auth, (user) => {
+                const loadingDiv = document.getElementById('loadingDiv');
+                const mainContent = document.getElementById('mainContent');
+                const logoutBtn = document.getElementById('logoutBtn');
+                const userNameSpan = document.getElementById('userName');
+                
+                if (user) {
+                    // المستخدم مسجل دخول
+                    loadingDiv.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    logoutBtn.style.display = 'flex';
+                    
+                    // عرض اسم المستخدم
+                    const displayName = user.displayName || user.email || 'المستخدم';
+                    userNameSpan.textContent = displayName;
+                } else {
+                    // المستخدم غير مسجل دخول - الرجوع للصفحة الرئيسية
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+        
+        // اختيار الكلية
+        function selectCollege(collegeId) {
+            // حفظ اختيار الكلية
+            localStorage.setItem('selectedCollege', collegeId);
+            
+            // رسالة تأكيد
+            const collegeNames = {
+                'cs': 'كلية الحاسبات والمعلومات',
+                'ai': 'كلية الذكاء الاصطناعي'
+            };
+            
+            // تأثير بصري
+            const cards = document.querySelectorAll('.college-card');
+            cards.forEach(card => {
+                card.style.opacity = '0.5';
+                card.style.transform = 'scale(0.95)';
+            });
+            
+            // الانتقال بعد تأخير بسيط
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+        
+        // تسجيل الخروج
+        async function logoutUser() {
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+                try {
+                    const auth = window.firebaseAuth;
+                    const authApi = window.authApi;
+                    
+                    await authApi.signOut(auth);
+                    localStorage.removeItem('selectedCollege');
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('حدث خطأ أثناء تسجيل الخروج');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
